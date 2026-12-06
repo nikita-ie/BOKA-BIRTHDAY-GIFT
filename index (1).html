@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Boka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7d0c1c;--red2:#b3182f;--paper:#f7f0e6;--ink:#4a2a2a;--gold:#c9a24b;
+--serif:"Cormorant Garamond",Georgia,serif;--hand:"Caveat","Segoe Script",cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 90% at 50% 20%,var(--red2),var(--red) 70%);color:var(--ink);
+font-family:var(--serif);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.star{position:fixed;color:#ffe9a8;animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.2}}
+#lead{position:fixed;top:7vh;left:0;right:0;text-align:center;color:#fff4dc;font-size:clamp(20px,5vw,28px);padding:0 24px}
+#stage{position:relative;width:min(88vw,360px);min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* envelope */
+.env{position:relative;width:100%;aspect-ratio:3/2;cursor:pointer;border:0;background:none;perspective:900px}
+.env .back{position:absolute;inset:0;background:#e9dccb;border-radius:6px;box-shadow:0 18px 40px #0006}
+.env .letter{position:absolute;left:7%;right:7%;top:8%;height:80%;background:var(--paper);border-radius:4px;
+display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:clamp(34px,10vw,46px);color:var(--red);
+transition:transform 1.1s .5s cubic-bezier(.3,.8,.3,1)}
+.env .front{position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.5%,#f1e6d6 50%) left/50% 100% no-repeat,
+linear-gradient(225deg,transparent 49.5%,#f1e6d6 50%) right/50% 100% no-repeat;border-radius:6px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:#f4e9da;clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;transition:transform .7s}
+.env .seal{position:absolute;left:50%;top:46%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7c46b,var(--gold) 60%,#8a6a22);
+display:flex;align-items:center;justify-content:center;color:#6b4e12;font-size:22px;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-62%);z-index:2}
+.hint{margin-top:26px;color:#fff4dc;font-size:20px;transition:opacity .4s}
+
+/* pages */
+.page{width:100%;display:none;flex-direction:column;align-items:center;text-align:center;animation:in .6s both}
+.page.show{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(16px) rotate(-1deg)}}
+.note{background:var(--paper);padding:20px 20px 24px;border-radius:4px;box-shadow:0 18px 40px #0006;width:100%;position:relative}
+.note h2{font-family:var(--hand);font-size:34px;color:var(--red);font-weight:700;margin-bottom:10px}
+.note p{font-size:22px;line-height:1.3;font-style:italic;font-weight:500}
+.ph{background:#ead9c8 center/cover;border:10px solid #fff;border-bottom-width:34px;box-shadow:0 8px 18px #0004;position:relative;aspect-ratio:1;width:100%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;bottom:-29px;left:0;right:0;font-family:var(--hand);font-size:22px;color:var(--ink)}
+.note .ph{margin-bottom:34px;transform:rotate(-2deg)}
+.pair{display:flex;flex-direction:column;gap:16px;width:100%;align-items:center}
+.pair .ph{width:70%}
+.pair .ph:first-child{transform:rotate(-4deg);margin-right:14%}
+.pair .ph:last-child{transform:rotate(3deg);margin-left:14%;margin-bottom:12px}
+.stamp{background:var(--paper);padding:16px;border:2px dashed var(--red2);outline:8px solid var(--paper);width:92%}
+.stamp p{font-size:21px;margin-top:12px}
+.stamp .ph{margin-bottom:0;border-bottom-width:10px}
+.wish .seal2{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;background:radial-gradient(circle at 35% 30%,#e7c46b,var(--gold) 60%,#8a6a22);
+display:flex;align-items:center;justify-content:center;color:#6b4e12;font-size:30px;box-shadow:0 4px 10px #0005}
+
+/* controls */
+.btn{margin-top:22px;font:600 20px var(--serif);font-style:italic;color:var(--red);background:var(--paper);border:0;border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:0 6px 16px #0005}
+.btn:focus-visible,.env:focus-visible,#mus:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#mus{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);font-size:20px;cursor:pointer;display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ EDIT THESE ============ -->
+<script>
+const CONFIG = {
+  title: "Happy Birthday Boka",                // text shown on the browser tab
+  name: "Komal",
+  from: "your sister/brother's name",       // who the gift is from
+  lead: "Imagine receiving something like this on your birthday",
+  photos: {                                // files go in the photos/ folder
+    note: "photos/1.jpg",
+    left: "photos/2.jpg",
+    right: "photos/3.jpg",
+    stamp: "photos/4.jpg"
+  },
+  noteTitle: "my favourite human",
+  noteText: "thank you for every late-night talk, every inside joke, and every time you had my back.",
+  captionLeft: "my person, always",
+  captionRight: "still laughing at this one",
+  stampText: "to the girl who makes every ordinary day feel like a celebration",
+  finalText: "I hope this year is as kind to you as you are to everyone around you. I love you more than I say.",
+  song: "song.mp3"                           // optional; the music button only appears if this file exists
+};
+</script>
+<!-- ================================== -->
+
+<div id="lead"></div>
+<main id="stage">
+  <div id="intro" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <button class="env" id="env" aria-label="Open your birthday card">
+      <div class="back"></div>
+      <div class="letter">Happy Birthday</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </button>
+    <p class="hint" id="hint">tap the envelope</p>
+  </div>
+  <div id="pages"></div>
+</main>
+<button id="mus" aria-label="Toggle music">♪</button>
+<audio id="aud" loop preload="auto"></audio>
+
+<script>
+const $ = s => document.querySelector(s);
+const C = CONFIG;
+$("#lead").textContent = C.lead;
+document.title = C.title;
+
+// twinkling stars
+for (let i = 0; i < 22; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  s.textContent = "✦";
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-delay:${Math.random()*3}s`;
+  document.body.appendChild(s);
+}
+
+const photo = (src, cap) => `<div class="ph"><img src="${src}" alt="" onerror="this.remove()">${cap ? `<span>${cap}</span>` : ""}</div>`;
+
+const pages = [
+  `<div class="note"><h2>${C.noteTitle}</h2>${photo(C.photos.note)}<p>${C.noteText}</p></div>`,
+  `<div class="pair">${photo(C.photos.left, C.captionLeft)}${photo(C.photos.right, C.captionRight)}</div>`,
+  `<div class="stamp">${photo(C.photos.stamp)}<p>${C.stampText}</p></div>`,
+  `<div class="note wish"><div class="seal2">${C.name.charAt(0).toUpperCase()}</div><h2>Happy Birthday, ${C.name}</h2><p>${C.finalText}</p><p style="margin-top:14px;font-family:var(--hand);font-style:normal;font-size:28px;color:var(--red)">with love, ${C.from}</p></div>`
+];
+
+const box = $("#pages");
+pages.forEach((html, i) => {
+  const d = document.createElement("section");
+  d.className = "page";
+  d.innerHTML = html + `<button class="btn">${i === pages.length - 1 ? "read it again" : "next"}</button>`;
+  d.querySelector(".btn").onclick = () => show(i === pages.length - 1 ? 0 : i + 1);
+  box.appendChild(d);
+});
+function show(n) {
+  [...box.children].forEach((p, i) => p.classList.toggle("show", i === n));
+}
+
+// open envelope, then start the pages
+$("#env").onclick = () => {
+  $("#env").classList.add("open");
+  $("#hint").style.opacity = 0;
+  playMusic();
+  setTimeout(() => {
+    $("#intro").style.display = "none";
+    $("#lead").style.display = "none";
+    show(0);
+  }, 2600);
+};
+
+// optional music
+const aud = $("#aud"), mus = $("#mus");
+aud.src = C.song;
+aud.addEventListener("loadedmetadata", () => mus.style.display = "block", { once: true });
+function playMusic() { aud.play().catch(() => {}); }
+mus.onclick = () => aud.paused ? aud.play() : aud.pause();
+</script>
+</body>
+</html>

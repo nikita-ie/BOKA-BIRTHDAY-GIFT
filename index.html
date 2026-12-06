@@ -21,7 +21,24 @@ font-family:var(--serif);overflow:hidden;display:flex;align-items:center;justify
 /* envelope */
 .env{position:relative;width:100%;aspect-ratio:3/2;cursor:pointer;border:0;background:none;perspective:900px}
 .env .back{position:absolute;inset:0;background:#e9dccb;border-radius:6px;box-shadow:0 18px 40px #0006}
-.env .letter{position:absolute;left:7%;right:7%;top:8%;height:80%;background:var(--paper);border-radius:4px;
+.env .letter{
+  position:absolute;
+  left:7%;
+  right:7%;
+  top:8%;
+  height:80%;
+  background:var(--paper);
+  border-radius:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--hand);
+  font-size:clamp(34px,10vw,46px);
+  color:var(--red);
+  opacity:0;
+  transition:transform 1.1s .5s cubic-bezier(.3,.8,.3,1),
+             opacity .25s .5s ease;
+}
 display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:clamp(34px,10vw,46px);color:var(--red);
 transition:transform 1.1s .5s cubic-bezier(.3,.8,.3,1)}
 .env .front{position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.5%,#f1e6d6 50%) left/50% 100% no-repeat,
@@ -32,7 +49,11 @@ transform-origin:top;transition:transform .7s}
 display:flex;align-items:center;justify-content:center;color:#6b4e12;font-size:22px;transition:opacity .3s}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .seal{opacity:0}
-.env.open .letter{transform:translateY(-62%);z-index:2}
+.env.open .letter{
+  transform:translateY(-62%);
+  z-index:2;
+  opacity:1;
+}
 .hint{margin-top:26px;color:#fff4dc;font-size:20px;transition:opacity .4s}
 
 /* pages */
@@ -75,10 +96,10 @@ const CONFIG = {
   from: "ur payuu💖",       // who the gift is from
   lead: "for mahhh best sister evahhhhh!!!",
   photos: {                                // files go in the photos/ folder
-    note: "photos/1.jpg",
+    note: "photos/4.jpeg",
     left: "photos/2.jpg",
-    right: "photos/4.jpeg",
-    stamp: "photos/3.jpg"
+    right: "photos/3.jpg",
+    stamp: "photos/1.jpg"
   },
   noteTitle: "my favourite human",
   noteText: "thank you for every gossip call, every inside joke, and every time you had my back.",

@@ -90,6 +90,18 @@ button{font:inherit}
 .photo-frame img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#e8d8c7}
 .photo-frame figcaption{position:absolute;left:5px;right:5px;bottom:7px;color:#583b37;font:600 22px/1 var(--hand);text-align:center}
 @keyframes photoDrop{0%{opacity:0;transform:translateY(-32px) rotate(7deg) scale(.9)}70%{opacity:1;transform:translateY(5px) rotate(-4deg) scale(1.02)}100%{opacity:1;transform:translateY(0) rotate(-2deg) scale(1)}}
+  
+/* Fix caption spacing on the first scrapbook page */
+.page[data-page="0"] .photo-frame {
+  padding-bottom: 62px;
+}
+
+.page[data-page="0"] .photo-frame figcaption {
+  bottom: 10px;
+  font-size: 20px;
+  line-height: 1.05;
+}
+
 .memory-collage{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:12px 0 8px}
 .memory-collage .photo-frame{width:100%;margin:8px 0 16px;padding:7px 7px 32px}
 .memory-collage .photo-frame:first-child{transform:rotate(-5deg);animation:photoLeft .8s .2s cubic-bezier(.18,.8,.25,1) forwards}
@@ -132,6 +144,29 @@ button{font:inherit}
 .pill:active{transform:scale(.97)}
 .page-count{color:#ffe9c8;font:italic 17px var(--serif);min-width:48px;text-align:center}
 .footer-note{margin:4px 0 0;color:rgba(255,239,215,.7);font:italic 15px var(--serif);text-align:center}
+.music-toggle{
+  position:fixed;
+  right:16px;
+  bottom:max(16px,env(safe-area-inset-bottom));
+  z-index:10;
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid rgba(255,241,215,.55);
+  border-radius:50%;
+  background:linear-gradient(135deg,#fff7e9,#ead9c6);
+  color:var(--wine);
+  box-shadow:0 8px 18px rgba(32,0,6,.25);
+  font-size:22px;
+  cursor:pointer;
+}
+
+.music-toggle:focus-visible{
+  outline:3px solid var(--gold-light);
+  outline-offset:4px;
+}
 .hidden{display:none!important}
 @media(min-width:700px){.shell{padding-top:48px}.topline{margin-bottom:24px}#intro{min-height:620px}.envelope-wrap{width:390px}.paper-card{padding:34px 34px 32px}.memory-collage{gap:22px}}
 @media(max-width:380px){.shell{padding-left:16px;padding-right:16px}.paper-card{padding:23px 17px}.paper-card p{font-size:19px}.memory-collage{gap:7px}.memory-collage .photo-frame{padding:6px 6px 30px}.memory-collage .photo-frame figcaption{font-size:16px}}
@@ -220,7 +255,13 @@ button{font:inherit}
     <p class="footer-note" id="footerNote">a tiny book of memories, made with love</p>
   </section>
 </main>
+  
+<button class="music-toggle hidden"
+        id="musicToggle"
+        type="button"
+        aria-label="Toggle music">♫</button>
 
+<audio id="bgMusic" loop preload="metadata"></audio>
 <script>
 // Your existing photos and personal messages are kept here.
 const CONFIG = {
@@ -239,11 +280,35 @@ const CONFIG = {
   captionLeft: "my person, always",
   captionRight: "I am in love with this!",
   stampText: "my forever safe place!",
-  finalText: "You're one of those people who make life a little more beautiful just by being in it. I hope this year is as kind to you as you are to everyone around you. I love you more than I say."
+  finalText: "You're one of those people who make life a little more beautiful just by being in it. I hope this year is as kind to you as you are to everyone around you. I love you more than I say.",
+  song: "song.mp3"
 };
 
 const $ = (selector) => document.querySelector(selector);
 const envelope = $("#envelope");
+const bgMusic = $("#bgMusic");
+const musicToggle = $("#musicToggle");
+
+bgMusic.src = CONFIG.song;
+
+bgMusic.addEventListener("loadedmetadata", () => {
+  musicToggle.classList.remove("hidden");
+}, { once: true });
+
+function playMusic(){
+  bgMusic.play()
+    .then(() => musicToggle.setAttribute("aria-label","Pause music"))
+    .catch(() => {});
+}
+
+musicToggle.addEventListener("click", () => {
+  if(bgMusic.paused){
+    playMusic();
+  } else {
+    bgMusic.pause();
+    musicToggle.setAttribute("aria-label","Play music");
+  }
+});
 const intro = $("#intro");
 const book = $("#book");
 const pages = [...document.querySelectorAll(".page")];
@@ -301,6 +366,7 @@ function showPage(index) {
 
 envelope.addEventListener("click", () => {
   if (hasOpened) return;
+  playMusic();
   hasOpened = true;
   envelope.classList.add("open");
   $("#tapHint").textContent = "a little surprise for you…";

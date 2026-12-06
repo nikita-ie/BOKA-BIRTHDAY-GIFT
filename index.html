@@ -95,13 +95,11 @@ button{font:inherit}
 .page[data-page="0"] .photo-frame {
   padding-bottom: 62px;
 }
-
 .page[data-page="0"] .photo-frame figcaption {
   bottom: 10px;
   font-size: 20px;
   line-height: 1.05;
 }
-
 .memory-collage{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:12px 0 8px}
 .memory-collage .photo-frame{width:100%;margin:8px 0 16px;padding:7px 7px 32px}
 .memory-collage .photo-frame:first-child{transform:rotate(-5deg);animation:photoLeft .8s .2s cubic-bezier(.18,.8,.25,1) forwards}
@@ -118,19 +116,30 @@ button{font:inherit}
 .stamp-heart{display:inline-block;margin-top:12px;font-size:30px;animation:heartBeat 1.8s ease-in-out infinite}
 @keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}}
 .final-card{padding-top:34px;padding-bottom:32px}
-.initial-seal{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f4d783,#c69b3d 70%,#8a6327);color:#654714;font:italic 36px var(--serif);box-shadow:0 7px 15px rgba(66,39,9,.25),inset 0 2px 4px rgba(255,255,255,.55);animation:sealIn .8s .2s both}
-.initial-seal::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:22px;
-  width:3px;
-  height:26px;
-  background:linear-gradient(to bottom,#c9c9c9,#8c8c8c);
-  transform:translateX(-50%) rotate(12deg);
-  border-radius:2px;
-  box-shadow:0 2px 4px rgba(0,0,0,.18);
+.initial-seal {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(
+    circle at 35% 28%,
+    #f7dc89 0%,
+    #d7b052 60%,
+    #a77c2d 100%
+  );
+  color: #654714;
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  box-shadow:
+    0 7px 15px rgba(66,39,9,.25),
+    inset 0 2px 4px rgba(255,255,255,.5);
+  animation: sealIn .8s .2s both;
 }
+
 @keyframes sealIn{from{opacity:0;transform:scale(.4) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 .final-card h2{font-size:clamp(32px,8vw,40px)}
 .final-card p{font-size:clamp(20px,5vw,23px)}
@@ -240,7 +249,7 @@ button{font:inherit}
     <article class="page" data-page="3">
       <span class="page-deco one" aria-hidden="true">✦</span><span class="page-deco two" aria-hidden="true">♡</span>
       <div class="paper-card final-card">
-        <div class="initial-seal" id="initial"></div>
+        <div class="initial-seal" id="initial" aria-hidden="true">♥</div>
         <h2 id="finalHeading">Happy Birthday, Di❤️</h2>
         <p id="finalText">You're one of those people who make life a little more beautiful just by being in it. I hope this year is as kind to you as you are to everyone around you. I love you more than I say.</p>
         <p class="signature" id="signature">with love, ur payuu💖</p>
